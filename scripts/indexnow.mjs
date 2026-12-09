@@ -8,7 +8,7 @@ const SITEMAP = `https://${HOST}/sitemap.xml`
 const xml = await (await fetch(SITEMAP)).text()
 const urlList = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map((m) => m[1])
-  .filter((u) => !u.endsWith('/404.html'))
+  .filter((u) => !u.endsWith('/404'))
 
 const keyCheck = await fetch(`https://${HOST}/${KEY}.txt`)
 if (!keyCheck.ok) {

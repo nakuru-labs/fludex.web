@@ -11,9 +11,23 @@ export default defineConfig({
   description: 'FludeX is a modular runtime debug panel for Unity — gesture-triggered, built on UI Toolkit. Add an in-game debug console, runtime inspector, and live controls to any Unity project without rebuilding.',
   base: '/',
   appearance: 'force-dark',
+  cleanUrls: true,
 
   sitemap: {
     hostname: 'https://fludex.dev',
+    transformItems: (items) => items.filter((i) => !i.url.startsWith('404')),
+  },
+
+  // One canonical URL per page (extensionless), avoids duplicate indexing
+  transformPageData(pageData) {
+    const path = pageData.relativePath
+      .replace(/(^|\/)index\.md$/, '$1')
+      .replace(/\.md$/, '')
+    pageData.frontmatter.head ??= []
+    pageData.frontmatter.head.push([
+      'link',
+      { rel: 'canonical', href: `https://fludex.dev/${path}` },
+    ])
   },
 
   head: [

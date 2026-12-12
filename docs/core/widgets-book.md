@@ -45,6 +45,31 @@ On Range Slider, each thumb snaps to the nearest mark independently — one thum
 
 `showMarks` and `showMarkLabels` (rendering tick marks and their labels) aren't new — `marks` and `snapping` are.
 
+## Quiet Button Confirmation
+
+In FludeX 1.9.0 and later, use the `confirmation` parameter to add a confirmation dialog to a quiet button. FludeX calls this function each time a user clicks the button. Return a `ButtonConfirmationConfig` to show the dialog. Return `null` to run the action immediately.
+
+```csharp
+using Nakuru.Fludex.Widgets;
+
+var widget = Widget.Create()
+    .WithTitle("TEST INVENTORY")
+    .WithQuietButton(
+        "Clear inventory",
+        ButtonType.Negative,
+        () => inventory.Clear(),
+        confirmation: () => inventory.Count == 0
+            ? null
+            : new ButtonConfirmationConfig(
+                "Clear test inventory?",
+                "This removes every item in the test inventory.",
+                "Clear",
+                "Cancel"))
+    .Build();
+```
+
+In this example, `inventory` is your test inventory. It has a `Count` property and a `Clear()` method.
+
 ## Building a Panel
 
 Use `Widget.Create()` with a fluent builder API to compose widgets into a descriptor, then add them to a page:

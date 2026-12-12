@@ -4,6 +4,39 @@ title: Changelog
 
 # Core — Changelog
 
+## 1.9.0
+
+### Added
+
+- Use the Unity Editor to install [AI Skills](./ai-skills) for Claude Code and Codex. **Update** installs the latest skills and keeps files that you changed.
+- [Quiet buttons](./widgets-book#quiet-button-confirmation) can ask the user to confirm an action. You can set a condition for the dialog.
+
+### Changed
+
+- [`Dispose()`](./module-lifecycle) stops updates and releases modules. You can then call `Initialize()` again. FludeX stops module updates in Edit Mode.
+
+### Fixed
+
+- Play Mode starts without errors from the previous FludeX session when Domain Reload is off.
+- Widget rows show correctly when their visibility changes and the widget height stays the same.
+- On iOS and Android, the panel and its safe-area margins keep the correct size when a game decreases its render resolution.
+
+## 1.8.0 — 2026-10-08 {#_1-8-0}
+
+### Added
+
+- New installations use the [Sticky Trigger](./sticky-trigger) by default. To move it, hold the FludeX icon and drag it. Existing installations keep their trigger unless you set a project default in the Editor window.
+- Use the [Editor Settings Window](./editor-settings) to set Core and Console defaults outside Play Mode. For other modules, the window shows module information and links.
+- Each module shows its own Author, Support and Issues links in the Editor and at runtime.
+
+### Changed
+
+- FludeX saves only the values that the user changes. The other values follow the project defaults, even after an update to those defaults. FludeX converts older settings files when it loads them.
+
+### Fixed
+
+- If the app closes during a settings save, FludeX completes the save the next time it starts.
+
 ## 1.7.0 — 2026-09-15
 
 ### Added

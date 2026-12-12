@@ -4,6 +4,30 @@ title: Changelog
 
 # Console Module — Changelog
 
+## 1.7.1
+
+### Changed
+
+- Updated the Core dependency to [1.9.0](../../core/changelog#_1-9-0).
+
+### Fixed
+
+- The Console stops refreshing its log list when its view closes. This prevents repeated errors when you leave Play Mode with the Console open.
+- You can hold a log row to copy it even if the row has no copy progress indicator.
+- If the log queue cannot empty, the Console keeps a maximum of 10,000 pending entries.
+
+## 1.7.0 — 2026-10-08
+
+### Added
+
+- Use the [Editor Settings Window](../../core/editor-settings) to set Console defaults for Play Mode and builds. Set alert rules, timestamps, log history capacity, tag formats and colors, and haptics. A device keeps the values that its user sets.
+- When the log history is full, the list removes the oldest entries. The **LOGS TRIMMED** message stays above the list and shows how many entries the Console removed.
+
+### Fixed
+
+- Enter at least four characters for an alert name. The Console ignores spaces at the start and end. It shows an existing blank name as **Untitled alert**.
+- The Console accepts a tag suffix such as `->` even if one of its characters occurs in the tag name.
+
 ## 1.6.0 — 2026-09-15
 
 ### Changed

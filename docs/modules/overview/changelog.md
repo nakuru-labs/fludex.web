@@ -4,6 +4,22 @@ title: Changelog
 
 # Overview Module — Changelog
 
+## 1.3.1
+
+### Changed
+
+- Updated the Core dependency to [1.9.0](../../core/changelog#_1-9-0).
+
+## 1.3.0 — 2026-10-08
+
+### Added
+
+- The Overview settings page shows Author, Support and Issues links for Overview.
+
+### Changed
+
+- Updated the Core dependency to [1.8.0](../../core/changelog#_1-8-0).
+
 ## 1.2.0 — 2026-09-15
 
 ### Added

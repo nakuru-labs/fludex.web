@@ -4,6 +4,22 @@ title: Changelog
 
 # Playground Module — Changelog
 
+## 1.2.1
+
+### Changed
+
+- Updated the Core dependency to [1.9.0](../../core/changelog#_1-9-0).
+
+## 1.2.0 — 2026-10-08
+
+### Added
+
+- The Playground settings page shows Author, Support and Issues links for Playground.
+
+### Changed
+
+- Updated the Core dependency to [1.8.0](../../core/changelog#_1-8-0).
+
 ## 1.1.2 — 2026-09-01
 
 ### Changed

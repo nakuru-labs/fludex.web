@@ -119,6 +119,7 @@ export default defineConfig({
           { text: 'Triggers', link: '/core/triggers' },
           { text: 'Sticky Trigger', link: '/core/sticky-trigger' },
           { text: 'Editor Settings Window', link: '/core/editor-settings' },
+          { text: 'AI Skills', link: '/core/ai-skills' },
           { text: 'WidgetsBook', link: '/core/widgets-book' },
           { text: 'Conditional Widgets', link: '/core/conditional-widgets' },
           { text: 'Core Settings', link: '/core/core-settings' },

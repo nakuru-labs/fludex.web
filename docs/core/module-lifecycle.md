@@ -8,7 +8,7 @@ If you're building a [custom module](./custom-modules), this page covers the exa
 
 ## State Machine
 
-The full sequence: `Prepare()` → `Initialize()` → `Activate()` → `Focus()` ⇄ `Unfocus()` (repeatedly, on tab switches) → `Deactivate()`.
+The sequence is `Prepare()` → `Initialize()` → `Activate()` → `Focus()` ⇄ `Unfocus()` → `Deactivate()` → `Dispose()`. FludeX calls `Focus()` and `Unfocus()` as the user changes tabs.
 
 | Method | Hook | When it happens |
 |---|---|---|
@@ -18,7 +18,7 @@ The full sequence: `Prepare()` → `Initialize()` → `Activate()` → `Focus()`
 | `Focus()` | `OnGainFocus()` — sets `IsFocused = true` | Initial module once registration finishes; any module when its tab is selected |
 | `Unfocus()` | `OnLoseFocus()` — sets `IsFocused = false` | When a different module's tab is selected |
 | `Deactivate()` | `OnDeactivate()` — resets both flags to `false` | `FludeX.Instance.Dispose()` |
-| `Dispose()` *(unused by Core)* | `OnDispose()` | Not called automatically anywhere in Core's own teardown — call it yourself if you need it, or treat `OnDeactivate()` as your practical teardown hook |
+| `Dispose()` | `OnDispose()` | When FludeX stops in version 1.9.0 and later |
 
 A module stays **Activated** for its entire lifetime once registered — `Deactivate()` only runs at `FludeX.Instance.Dispose()`. Switching tabs only ever toggles **Focus**, never **Active** state.
 
@@ -31,7 +31,7 @@ Your module isn't constructed or driven directly — `FludeX.Instance.Initialize
 3. **`Initialize()` / `Activate()`, one module per frame.** Once the panel itself is set up, `FludexModuleLoader` registers modules with the panel UI — but only one per frame, to avoid a hitch when a project has many modules. For each module, in order: `Initialize()` runs (builds your shortcut presenter, then fires `OnInitialize()`), immediately followed by `Activate()` (`OnActivate()`, `IsActive = true`).
 4. **`Focus()` for the initial module.** Once every module has been registered this way, the initial module (from `FludexConfig.InitialModuleIndex`, or the highest-`Priority` descriptor as a fallback) is focused — `OnGainFocus()` fires, `IsFocused = true`.
 5. **`Focus()` / `Unfocus()` on tab switches.** Every time the player taps a different module tab, the previously focused module gets `Unfocus()` (`OnLoseFocus()`) and the newly selected one gets `Focus()` (`OnGainFocus()`). This can happen any number of times over the life of the panel.
-6. **`Deactivate()` at shutdown.** When `FludeX.Instance.Dispose()` runs, every registered module gets `Deactivate()` — `OnDeactivate()` fires, both `IsActive` and `IsFocused` reset to `false`. This is the only teardown call Core makes on your module.
+6. **Stop FludeX.** In FludeX 1.9.0 and later, `FludeX.Instance.Dispose()` stops updates. It deactivates registered modules and calls their `OnDispose()` methods. `IsInitialized` becomes `false`. You can then call `Initialize()` again. In the Editor, module updates stop when Play Mode ends. If Domain Reload is off, FludeX releases the old session before it starts a new one.
 
 ## Where to Hook In
 
@@ -41,6 +41,5 @@ Your module isn't constructed or driven directly — `FludeX.Instance.Initialize
 | React to your module becoming active (but not necessarily visible) | `OnActivate()` | Once, right after `OnInitialize()` |
 | React to your module's tab becoming the visible one | `OnGainFocus()` | Every time the module is selected |
 | Pause work while your module's tab isn't visible | `OnLoseFocus()` | Every time a different module is selected |
-| Clean up before shutdown | `OnDeactivate()` | Once, at `FludeX.Instance.Dispose()` |
-
-`OnDeactivate()` is your practical teardown hook — `OnDispose()` exists on the base class, but nothing in Core ever calls `Dispose()` on a module, so don't rely on it unless you're triggering it yourself.
+| Stop work that requires an active module | `OnDeactivate()` | When FludeX deactivates the module |
+| Release the module’s resources | `OnDispose()` | When Core disposes the module in 1.9.0 and later |

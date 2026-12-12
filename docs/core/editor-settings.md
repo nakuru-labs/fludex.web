@@ -26,6 +26,10 @@ The runtime Core Settings **Trigger → Setup** page isn't part of the Core page
 
 The **Default Trigger** picker chooses which [trigger](./triggers) FludeX opens with. Leave it on its "none" entry to let FludeX decide — the [Sticky Trigger](./sticky-trigger) for a new install, or the trigger a device already used before. A trigger you pass explicitly to `Initialize(trigger)` in code still takes priority over this picker. See [the exception in Configuration Layers](./configuration-layers#the-exception-default-trigger) for the full order.
 
+### AI Skills
+
+In FludeX 1.9.0 and later, open **Core → AI Skills** to install or update the skills for Claude Code and Codex. See [AI Skills](./ai-skills) for instructions and examples.
+
 ## How The Values Are Used
 
 What you set here are the **Editor defaults** — layer 1 of [Configuration Layers](./configuration-layers):

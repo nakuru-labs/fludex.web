@@ -18,3 +18,4 @@ Import samples via **Package Manager → [package name] → Samples tab**.
 | 08 | Overview Module | Showcase | Realistic project widgets — session info, user profile, and build metadata — with live data binding |
 | 09 | Playground Module | Showcase | Realistic game cheat panel — economy controls, world state, localization, and feature flags — with live data binding |
 | 10 | Console Module | ConsoleShowcase | Fires random Debug.Log, LogWarning, and LogError messages on start and at a configurable interval so you can see the console module in action |
+| 11 | Performance Module | [Performance Stress Test](/modules/performance/#try-the-sample) | Find frame delays and check changes in memory use. |

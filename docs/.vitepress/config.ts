@@ -161,6 +161,13 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Performance Module',
+        items: [
+          { text: 'Documentation', link: '/modules/performance/' },
+          { text: 'Changelog', link: '/modules/performance/changelog' },
+        ],
+      },
+      {
         text: 'Reference',
         items: [
           { text: 'Samples', link: '/samples' },

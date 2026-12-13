@@ -4,6 +4,12 @@ title: Changelog
 
 # Playground Module — Changelog
 
+## 1.2.2
+
+### Changed
+
+- Updated the Core dependency to [1.10.0](../../core/changelog#_1-10-0).
+
 ## 1.2.1
 
 ### Changed

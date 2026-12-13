@@ -23,6 +23,7 @@ FludeX uses a modular architecture — each module is independently scoped with 
 | **Overview Module** | Pre-built diagnostic dashboard with System, Display, Build, and Runtime tabs |
 | **Playground Module** | Blank-canvas debug panel you populate entirely at runtime |
 | **Console Module** | Full-featured runtime log viewer with filtering, search, and copy support |
+| [Performance Module](/modules/performance/) | Find slow frames and check memory use while the game runs. |
 
 ## Requirements
 

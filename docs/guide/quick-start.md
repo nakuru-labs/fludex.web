@@ -42,3 +42,4 @@ That's it. The default setup activates both the tap trigger (triple-tap, bottom-
 - [Overview Module](/modules/overview/) — explore the pre-built diagnostic dashboard
 - [Playground Module](/modules/playground/) — populate a blank panel at runtime
 - [Console Module](/modules/console/) — view Unity logs on device in real time
+- [Performance Module](/modules/performance/) — find a frame delay and check memory use at the same time.

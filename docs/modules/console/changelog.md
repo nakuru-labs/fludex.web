@@ -4,6 +4,12 @@ title: Changelog
 
 # Console Module — Changelog
 
+## 1.7.2
+
+### Changed
+
+- Updated the Core dependency to [1.10.0](../../core/changelog#_1-10-0).
+
 ## 1.7.1
 
 ### Changed

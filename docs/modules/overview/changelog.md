@@ -4,6 +4,12 @@ title: Changelog
 
 # Overview Module — Changelog
 
+## 1.3.2
+
+### Changed
+
+- Updated the Core dependency to [1.10.0](../../core/changelog#_1-10-0).
+
 ## 1.3.1
 
 ### Changed

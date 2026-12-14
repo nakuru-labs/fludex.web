@@ -74,7 +74,7 @@ The marker shows when you request the action. Unity can unload assets over sever
 
 A marker under **Frame Pulse** shows that something happened on a frame. Use it to connect a slow frame with its likely cause. Performance records events while the panel is closed too.
 
-![Frame Pulse with a pink diamond and two blue rings under the three tallest bars, and the name Boss spawned above the chart](/performance/timeline-events.png)
+![Frame Pulse with a white marker numbered 2 under the red bar, and the names Wave 13 and Auto GC above the chart](/performance/timeline-events.png)
 
 | Marker | Meaning |
 | --- | --- |

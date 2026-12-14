@@ -11,9 +11,13 @@ title: Changelog
 - Use the new [Performance Module](/modules/performance/) to find frame delays, see the [events](/modules/performance/#events-on-the-timeline) on them, and check memory use while the game runs.
 - Modules can receive app focus and pause events. They can also read the time the app was active.
 
+### Changed
+
+- Top bar buttons no longer draw a box when you hover or press them. The icon dims while you press it.
+
 ### Fixed
 
-- A button clears its pressed state when the click opens or closes a panel.
+- A button no longer stays highlighted after a click.
 - The AI Skills panel shows **Remove** only when FludeX can remove an installed copy.
 - **Remove** clears copies that FludeX installed for Claude Code and Codex. Other skills stay in place.
 

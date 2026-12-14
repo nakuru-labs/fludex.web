@@ -4,7 +4,11 @@ title: Changelog
 
 # Playground Module — Changelog
 
-## 1.2.2
+## 1.3.0
+
+### Added
+
+- Use `FludeX.Instance.Playground()`, a shorter way to reach the module.
 
 ### Changed
 

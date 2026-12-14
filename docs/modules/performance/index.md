@@ -82,7 +82,7 @@ A marker under **Frame Pulse** shows that something happened on a frame. Use it 
 | Blue ring | [Your own event](#track-your-own-events) |
 | White square with a number | Several events that are too close to show one by one |
 
-Select a marker to inspect the slowest frame under it. The names appear above the chart. When a frame has more than two events, the panel shows two names and the number of the others. A smaller **Time Shown** value, or **Frames**, moves close markers apart.
+Select a marker to inspect the slowest frame under it. The names appear above the chart. Two names fit there. When there are more, tap **+N** to see the rest. A smaller **Time Shown** value, or **Frames**, moves close markers apart.
 
 ### Events that FludeX records
 
@@ -94,13 +94,9 @@ Select a marker to inspect the slowest frame under it. The names appear above th
 | **Memory Warning** | The operating system reports low memory. |
 | **Loaded** + scene name | A scene finishes loading. |
 | **Unloaded** + scene name | A scene is unloaded. |
-| **FludeX Opened** | The FludeX panel opens. |
-| **FludeX Closed** | The FludeX panel closes. |
-| **App Backgrounded** | The app pauses, for example when the player leaves it. The marker is on the last recorded frame before the pause. |
-| **App Resumed** | The app returns. The marker is on the first recorded frame after the pause. |
-| **Screen Changed** | The screen size changes, for example when the device rotates. |
+| **Resumed after …** | The app returns, for example after the player leaves it and comes back. The name says how long it was away. The marker is on the first recorded frame after the return. |
 
-The timeline leaves out the time that the app spends paused. **App Backgrounded** and **App Resumed** usually appear as one square with the number 2.
+The timeline leaves out the time that the app spends paused.
 
 ### Track your own events
 
@@ -109,7 +105,7 @@ Call `TrackEvent` to mark a moment in your game, such as a boss that appears or 
 ```csharp
 using Nakuru.Fludex;
 
-FludeX.Instance.Performance().TrackEvent("Boss spawned");
+FludeX.Instance.Performance()?.TrackEvent("Boss spawned");
 ```
 
 You can also call `TrackEvent` on the module.
@@ -125,7 +121,7 @@ if (FludeX.Instance.TryGetModule<FludexPerformanceModule>(out var performance))
 If your code uses an assembly definition, add references to `Nakuru.FludeX` and `Nakuru.FludeX.Module.Performance`.
 
 - Call `TrackEvent` from the main thread. A call from another thread is ignored and logs a warning.
-- `Performance().TrackEvent` does nothing before FludeX is initialized or when the Performance module is off. You do not need to check for this.
+- `Performance()` returns the module, or `null` before FludeX is initialized and when the Performance module is off. Call it with `?.`.
 - An event that you track right after `Initialize()` appears on the first recorded frame.
 - Performance keeps the latest 1024 events. Do not call `TrackEvent` on every frame.
 

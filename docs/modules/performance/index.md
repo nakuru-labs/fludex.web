@@ -23,7 +23,7 @@ Use this procedure when an action in the game causes a visible delay.
 
 1. Close the FludeX panel.
 2. Do the action that causes the delay. For example, open the inventory after you enter a level.
-3. Open **Performance** soon after you see the delay. The default history keeps up to one minute.
+3. Open **Performance** soon after you see the delay. The default history keeps up to 30 seconds.
 4. Select a tile in **Slowest Frames** to inspect one of the slowest frames in the history. To find a different frame, drag **Frame Pulse** or the memory chart to the time of the delay. Then select a bar in **Frame Pulse**.
 5. Read the total frame time above the graph. The blue chip shows measured script time. The green chip shows measured render time on the CPU. A dash shows that the measurement is unavailable. Script time is available in development builds only.
 6. Check whether a marker sits under the bar. Its name appears above the chart. See [Events on the timeline](#events-on-the-timeline).
@@ -137,7 +137,7 @@ Open the gear icon in Performance to change these settings. To set the defaults 
 
 | Setting | What it does |
 | --- | --- |
-| **History Length** | Keeps 10 seconds, 30 seconds, or 1 minute of recent data. The default is 1 minute. |
+| **History Length** | Keeps 10 seconds, 30 seconds, or 1 minute of recent data. The default is 30 seconds. |
 | **Time Shown** | Sets how much time both charts show. The default is 3 seconds. With a time range, each bar shows the longest frame over budget in a short time slice. Select **Frames** to show one frame per bar. |
 | **Show Wait Time** | Shows measured wait time below the budget line. Turn it off to see only frames over budget. |
 

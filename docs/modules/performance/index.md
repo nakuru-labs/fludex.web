@@ -42,7 +42,7 @@ Use this procedure when an action in the game causes a visible delay.
 
 ### Frame Pulse and memory
 
-![Frame Pulse with amber and red bars above the budget line, purple wait bars below, and two memory lines](/performance/frame-pulse.png)
+![Frame Pulse with amber and red bars above the budget line, purple wait bars below, event markers, and two memory lines](/performance/frame-pulse.png)
 
 The horizontal line shows the frame budget. Amber to red bars above the line show how far frames exceed the budget. The color changes toward red as frame time increases. Purple bars show the time Unity spent waiting for the next frame, when this measurement is available.
 

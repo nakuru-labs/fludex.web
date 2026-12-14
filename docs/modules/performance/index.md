@@ -137,7 +137,7 @@ Open the gear icon in Performance to change these settings. To set the defaults 
 
 | Setting | What it does |
 | --- | --- |
-| **History Length** | Keeps 10 seconds, 30 seconds, or 1 minute of recent data. The default is 30 seconds. |
+| **History Length** | Sets how far you can browse back beyond what the charts show: 10 seconds, 30 seconds, or 1 minute. The default is 30 seconds. |
 | **Frames per Bar** | Sets how many frames one bar holds: 1, 3, 6, 12 or 24 (default 3). A bar shows the longest frame over budget among them. A wider screen shows more bars, up to the history length. |
 | **Show Wait Time** | Shows measured wait time below the budget line. Turn it off to see only frames over budget. |
 

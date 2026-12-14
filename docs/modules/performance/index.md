@@ -90,7 +90,7 @@ Select a marker to inspect the slowest frame under it. The names appear above th
 | --- | --- |
 | **GC Collect** | You select the **GC Collect** button in Performance. |
 | **Unload Assets** | You select the **Unload Assets** button in Performance. |
-| **Auto GC** | A garbage collection runs without that button. This includes `GC.Collect()` calls in your game code. |
+| **Auto GC** | A garbage collection runs without that button. This includes `GC.Collect()` calls in your game code. With Unity's **Incremental GC**, collections within 15 frames are one event. |
 | **Memory Warning** | The operating system reports low memory. |
 | **Loaded** + scene name | A scene finishes loading. |
 | **Unloaded** + scene name | A scene is unloaded. |

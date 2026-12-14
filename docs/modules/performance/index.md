@@ -1,11 +1,11 @@
 ---
 title: Performance Module
-description: Find frames that exceed the target time and check memory use in a running Unity game.
+description: Find frames that exceed the target time, see which events happened on them, and check memory use in a running Unity game.
 ---
 
 # Performance Module
 
-Use Performance to find slow frames while you test your game. A slow frame takes more time than the game allows for one frame. Performance records frame times and memory use while the FludeX panel is closed.
+Use Performance to find slow frames while you test your game. A slow frame takes more time than the game allows for one frame. Performance records frame times, memory use and [events](#events-on-the-timeline) while the FludeX panel is closed.
 
 ## Open Performance
 
@@ -25,9 +25,10 @@ Use this procedure when an action in the game causes a visible delay.
 2. Do the action that causes the delay. For example, open the inventory after you enter a level.
 3. Open **Performance** soon after you see the delay. The default history keeps up to one minute.
 4. Select a tile in **Slowest Frames** to inspect one of the slowest frames in the history. To find a different frame, drag **Frame Pulse** or the memory chart to the time of the delay. Then select a bar in **Frame Pulse**.
-5. Read the total frame time above the graph. The blue chip shows measured script time. The green chip shows measured render time on the CPU. A dash shows that the measurement is unavailable.
-6. Check the memory lines at the same time. Record the device, the game action, the session time, and the frame time in your test report.
-7. Select **Go Live** to return to the latest frames.
+5. Read the total frame time above the graph. The blue chip shows measured script time. The green chip shows measured render time on the CPU. A dash shows that the measurement is unavailable. Script time is available in development builds only.
+6. Check whether a marker sits under the bar. Its name appears above the chart. See [Events on the timeline](#events-on-the-timeline).
+7. Check the memory lines at the same time. Record the device, the game action, the session time, and the frame time in your test report.
+8. Select **Go Live** to return to the latest frames.
 
 **Example.** Your game targets 60 FPS. Its frame budget is approximately 16.7 ms. The frame you select took 34.6 ms. It exceeded the budget by approximately 18 ms. Use the script and render times to decide which part to examine first in the Unity Profiler.
 
@@ -64,14 +65,79 @@ Each tile shows a frame time and the time when the frame occurred. The panel sho
 3. Do the action you want to test.
 4. Check which memory values change and when they change.
 5. To test memory cleanup, select **GC Collect** or **Unload Assets**.
-6. Find the action marker on the shared timeline. Amber shows **GC Collect**. Green shows **Unload Assets**.
+6. Find the action marker, a pink diamond, on the shared timeline. Select it to read **GC Collect** or **Unload Assets** above the chart.
 7. Compare the readings before and after the marker. Check **Frame Pulse** for a delay near the marker.
 
 The marker shows when you request the action. Unity can unload assets over several frames. A change in memory and a delay at the same time are a starting point for further checks.
 
+## Events on the timeline
+
+A marker under **Frame Pulse** shows that something happened on a frame. Use it to connect a slow frame with its likely cause. Performance records events while the panel is closed too.
+
+![Frame Pulse with a pink diamond and two blue rings under the three tallest bars, and the name Boss spawned above the chart](/performance/timeline-events.png)
+
+| Marker | Meaning |
+| --- | --- |
+| Pink diamond | An event that FludeX records |
+| Blue ring | [Your own event](#track-your-own-events) |
+| White square with a number | Several events that are too close to show one by one |
+
+Select a marker to inspect the slowest frame under it. The names appear above the chart. When a frame has more than two events, the panel shows two names and the number of the others. A smaller **Time Shown** value, or **Frames**, moves close markers apart.
+
+### Events that FludeX records
+
+| Name on screen | When it is recorded |
+| --- | --- |
+| **GC Collect** | You select the **GC Collect** button in Performance. |
+| **Unload Assets** | You select the **Unload Assets** button in Performance. |
+| **Auto GC** | A garbage collection runs without that button. This includes `GC.Collect()` calls in your game code. |
+| **Memory Warning** | The operating system reports low memory. |
+| **Loaded** + scene name | A scene finishes loading. |
+| **Unloaded** + scene name | A scene is unloaded. |
+| **FludeX Opened** | The FludeX panel opens. |
+| **FludeX Closed** | The FludeX panel closes. |
+| **App Backgrounded** | The app pauses, for example when the player leaves it. The marker is on the last recorded frame before the pause. |
+| **App Resumed** | The app returns. The marker is on the first recorded frame after the pause. |
+| **Screen Changed** | The screen size changes, for example when the device rotates. |
+
+The timeline leaves out the time that the app spends paused. **App Backgrounded** and **App Resumed** usually appear as one square with the number 2.
+
+### Track your own events
+
+Call `TrackEvent` to mark a moment in your game, such as a boss that appears or a level that starts.
+
+```csharp
+using Nakuru.Fludex;
+
+FludeX.Instance.Performance().TrackEvent("Boss spawned");
+```
+
+You can also call `TrackEvent` on the module.
+
+```csharp
+using Nakuru.Fludex;
+using Nakuru.Fludex.Modules.Performance;
+
+if (FludeX.Instance.TryGetModule<FludexPerformanceModule>(out var performance))
+    performance.TrackEvent("Boss spawned");
+```
+
+If your code uses an assembly definition, add references to `Nakuru.FludeX` and `Nakuru.FludeX.Module.Performance`.
+
+- Call `TrackEvent` from the main thread. A call from another thread is ignored and logs a warning.
+- `Performance().TrackEvent` does nothing before FludeX is initialized or when the Performance module is off. You do not need to check for this.
+- An event that you track right after `Initialize()` appears on the first recorded frame.
+- Performance keeps the latest 1024 events. Do not call `TrackEvent` on every frame.
+
+### What a marker does not tell you
+
+A marker shows **when** something happened, not how long it took. It does not prove that the event caused a slow frame.
+
+Work that runs over several frames can slow a later frame than the marked one. **Unload Assets** is marked when you select the button, and a scene is marked when Unity finishes loading it. For your own long work, call `TrackEvent` when it starts and again when it ends.
+
 ## Set the history and chart range
 
-Open the gear icon in Performance to change these settings.
+Open the gear icon in Performance to change these settings. To set the defaults for your project, use the Performance page of the [Editor Settings window](../../core/editor-settings).
 
 | Setting | What it does |
 | --- | --- |

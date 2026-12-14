@@ -8,7 +8,7 @@ title: Changelog
 
 ### Added
 
-- Use the new [Performance Module](/modules/performance/) to find frame delays and check memory use while the game runs.
+- Use the new [Performance Module](/modules/performance/) to find frame delays, see the [events](/modules/performance/#events-on-the-timeline) on them, and check memory use while the game runs.
 - Modules can receive app focus and pause events. They can also read the time the app was active.
 
 ### Fixed

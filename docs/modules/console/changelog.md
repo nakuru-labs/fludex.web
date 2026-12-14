@@ -4,7 +4,11 @@ title: Changelog
 
 # Console Module — Changelog
 
-## 1.7.2
+## 1.8.0
+
+### Added
+
+- Use `FludeX.Instance.Console()`, a shorter way to reach the module.
 
 ### Changed
 

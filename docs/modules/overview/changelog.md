@@ -4,7 +4,11 @@ title: Changelog
 
 # Overview Module — Changelog
 
-## 1.3.2
+## 1.4.0
+
+### Added
+
+- Use `FludeX.Instance.Overview()`, a shorter way to reach the module.
 
 ### Changed
 

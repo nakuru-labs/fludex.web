@@ -82,7 +82,7 @@ A marker under **Frame Pulse** shows that something happened on a frame. Use it 
 | Blue ring | [Your own event](#track-your-own-events) |
 | White square with a number | Several events that are too close to show one by one |
 
-Select a marker to inspect the slowest frame under it. The names appear above the chart. Two names fit there. When there are more, tap **+N** to see the rest. A smaller **Time Shown** value, or **Frames**, moves close markers apart.
+Select a marker to inspect the slowest frame under it. The names appear above the chart. Two names fit there. When there are more, tap **+N** to see the rest. A smaller **Frames per Bar** value moves close markers apart.
 
 ### Events that FludeX records
 
@@ -138,7 +138,7 @@ Open the gear icon in Performance to change these settings. To set the defaults 
 | Setting | What it does |
 | --- | --- |
 | **History Length** | Keeps 10 seconds, 30 seconds, or 1 minute of recent data. The default is 30 seconds. |
-| **Time Shown** | Sets how much time both charts show. The default is 3 seconds. With a time range, each bar shows the longest frame over budget in a short time slice. Select **Frames** to show one frame per bar. |
+| **Frames per Bar** | Sets how many frames one bar holds: 1, 3, 6, 12 or 24 (default 3). A bar shows the longest frame over budget among them. A wider screen shows more bars, up to the history length. |
 | **Show Wait Time** | Shows measured wait time below the budget line. Turn it off to see only frames over budget. |
 
 ## Try the sample

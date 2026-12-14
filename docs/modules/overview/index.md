@@ -34,7 +34,8 @@ private void Awake()
 {
     FludeX.Instance.Initialize();
 
-    if (!FludeX.Instance.TryGetModule<FludexOverviewModule>(out var overview))
+    var overview = FludeX.Instance.Overview();
+    if (overview == null)
         return;
 
     // Add a custom widget to an existing tab
@@ -52,6 +53,8 @@ private void Awake()
     overview.AddCustomPage(page);
 }
 ```
+
+`Overview()` (namespace `Nakuru.Fludex`) returns `null` before FludeX is initialized and while the module is off. `FludeX.Instance.TryGetModule<FludexOverviewModule>` works too.
 
 ## API Reference
 

@@ -25,7 +25,7 @@ Use this procedure when an action in the game causes a visible delay.
 2. Do the action that causes the delay. For example, open the inventory after you enter a level.
 3. Open **Performance** soon after you see the delay. The default history keeps up to 30 seconds.
 4. Select a tile in **Slowest Frames** to inspect one of the slowest frames in the history. To find a different frame, drag **Frame Pulse** or the memory chart to the time of the delay. Then select a bar in **Frame Pulse**.
-5. Read the total frame time above the graph. Next to it are the two categories that took the most time in that frame, largest first. Blue is measured script time, green is measured render time on the CPU, and purple is how long the main thread waited, in its frame limiter or for the display, in a frame within its budget. Pink is UI time. Grey chips carry their name: Physics, Animation, Audio or Particles, and a category with no time is not shown. Tap a chip to see its name and time. **Others** holds the rest of the frame. Tap it to see the categories that are not shown, Display wait (in a frame over its budget, the wait for the display or the GPU), and Unmeasured, the time no timer explains. Others is hidden when what it would hold fits as chips. Script time and the engine categories are available in development builds only.
+5. Read the total frame time above the graph. Next to it are the two categories that took the most time in that frame, largest first. Blue is measured script time, green is measured render time on the CPU, and purple is how long the main thread waited, in its frame limiter or for the display, up to the headroom the budget leaves. Pink is UI time. Grey chips carry their name: Physics, Animation, Audio or Particles, and a category with no time is not shown. Tap a chip to see its name and time. **Others** holds the rest of the frame. Tap it to see the categories that are not shown, Display wait (the part of the wait for the display or the GPU that is beyond the budget), Blocked (the main thread held by the system, for example for about 0.2 s while the screen rotates, which is not a problem of your app), and Unmeasured, the time no timer explains. Others is hidden when what it would hold fits as chips. Script time and the engine categories are available in development builds only.
 6. Check whether a marker sits under the bar. Its name appears above the chart. See [Events on the timeline](#events-on-the-timeline).
 7. Check the memory lines at the same time. Record the device, the game action, the session time, and the frame time in your test report.
 8. Select **Go Live** to return to the latest frames.
@@ -94,6 +94,7 @@ Select a marker to inspect the slowest frame under it. The names appear above th
 | **Memory Warning** | The operating system reports low memory. |
 | **Loaded** + scene name | A scene finishes loading. |
 | **Unloaded** + scene name | A scene is unloaded. |
+| **Rotated to portrait** / **Rotated to landscape** | The screen turns. The system holds the app for about a fifth of a second, so that frame is long and its readout shows Blocked. |
 | **Resumed after …** | The app returns, for example after the player leaves it and comes back. The name says how long it was away. The marker is on the first recorded frame after the return. |
 
 The timeline leaves out the time that the app spends paused.

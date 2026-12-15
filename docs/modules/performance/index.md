@@ -38,7 +38,7 @@ Use this procedure when an action in the game causes a visible delay.
 
 ![Frame Summary with 60 FPS, 91.9% of frames within budget, and 11 hitches](/performance/frame-summary.png)
 
-**Frame Rate** shows the current FPS. **Frames within budget** shows the percentage of frames that met the budget during the session. A frame up to 3% over the budget still counts as met, because timers jitter. **Hitches this session** counts frames that took at least 50% more time than their budget. A brief delay can occur even when the FPS value looks steady.
+**Frame Rate** shows the current FPS. **Frames within budget** shows the percentage of frames that met the budget during the session. A frame up to 5% over the budget still counts as met, because timers jitter. **Hitches this session** counts frames that took at least 50% more time than their budget. A brief delay can occur even when the FPS value looks steady.
 
 ### Frame Pulse and memory
 

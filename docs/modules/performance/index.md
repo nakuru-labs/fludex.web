@@ -25,7 +25,7 @@ Use this procedure when an action in the game causes a visible delay.
 2. Do the action that causes the delay. For example, open the inventory after you enter a level.
 3. Open **Performance** soon after you see the delay. The default history keeps up to 30 seconds.
 4. Select a tile in **Slowest Frames** to inspect one of the slowest frames in the history. To find a different frame, drag **Frame Pulse** or the memory chart to the time of the delay. Then select a bar in **Frame Pulse**.
-5. Read the total frame time above the graph. The blue chip shows measured script time. The green chip shows measured render time on the CPU. A dash shows that the measurement is unavailable. Script time is available in development builds only.
+5. Read the total frame time above the graph. Next to it are the two categories that took the most time in that frame, largest first. Blue is measured script time, green is measured render time on the CPU, and purple is how long Unity waited for the next frame. Grey chips carry their name: UI, Physics, Animation, Audio or Particles. **Others** holds the rest of the frame. Tap it to see the categories that are not shown, and Unmeasured, the time no timer explains, such as waiting for the display or the GPU. Script time and the engine categories are available in development builds only.
 6. Check whether a marker sits under the bar. Its name appears above the chart. See [Events on the timeline](#events-on-the-timeline).
 7. Check the memory lines at the same time. Record the device, the game action, the session time, and the frame time in your test report.
 8. Select **Go Live** to return to the latest frames.
@@ -38,7 +38,7 @@ Use this procedure when an action in the game causes a visible delay.
 
 ![Frame Summary with 60 FPS, 91.9% of frames within budget, and 11 hitches](/performance/frame-summary.png)
 
-**Frame Rate** shows the current FPS. **Frames within budget** shows the percentage of frames that met the budget during the session. **Hitches this session** counts frames that took at least 50% more time than their budget. A brief delay can occur even when the FPS value looks steady.
+**Frame Rate** shows the current FPS. **Frames within budget** shows the percentage of frames that met the budget during the session. A frame up to 3% over the budget still counts as met, because timers jitter. **Hitches this session** counts frames that took at least 50% more time than their budget. A brief delay can occur even when the FPS value looks steady.
 
 ### Frame Pulse and memory
 

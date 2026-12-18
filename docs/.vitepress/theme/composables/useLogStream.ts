@@ -8,6 +8,8 @@ export interface StreamLine extends LogLine {
 
 const MS_PER_LINE = 2600
 const KEPT_LINES = 30
+// How long the list holds still after the visitor opens a line.
+const MS_TO_READ = 12000
 // The line the server renders as selected: an error with a stack trace.
 const FIRST_SELECTED = 4
 
@@ -15,15 +17,15 @@ const toSeconds = (time: string) => time.split(':').reduce((total, part) => tota
 const toTime = (seconds: number) =>
   `${String(Math.floor(seconds / 60) % 60).padStart(2, '0')}:${(seconds % 60).toFixed(3).padStart(6, '0')}`
 
-/** The example console: new logs arrive in a loop until the visitor opens a line. */
+/** The example console: new logs arrive in a loop and wait while the visitor reads one. */
 export function useLogStream(root: Ref<HTMLElement | null>, list: Ref<HTMLElement | null>) {
   const lines = ref<StreamLine[]>(LOG_LINES.map((line, id) => ({ ...line, id })))
   const selected = ref<StreamLine>(lines.value[FIRST_SELECTED])
   const hidden = ref<LogLevel[]>([])
   const added = ref<Record<LogLevel, number>>({ info: 0, warn: 0, error: 0 })
-  const live = ref(true)
 
   let timer = 0
+  let reading = 0
   let visible = false
   let hovered = false
   let moving = false
@@ -45,7 +47,7 @@ export function useLogStream(root: Ref<HTMLElement | null>, list: Ref<HTMLElemen
   }
 
   function update(): void {
-    const wanted = moving && live.value && visible && !hovered
+    const wanted = moving && !reading && visible && !hovered
     if (wanted && !timer) timer = window.setInterval(arrive, MS_PER_LINE)
     if (!wanted && timer) {
       window.clearInterval(timer)
@@ -55,13 +57,11 @@ export function useLogStream(root: Ref<HTMLElement | null>, list: Ref<HTMLElemen
 
   function open(line: StreamLine): void {
     selected.value = line
-    live.value = false
-    update()
-  }
-
-  function goLive(): void {
-    live.value = true
-    showNewest('auto')
+    window.clearTimeout(reading)
+    reading = window.setTimeout(() => {
+      reading = 0
+      update()
+    }, MS_TO_READ)
     update()
   }
 
@@ -100,9 +100,10 @@ export function useLogStream(root: Ref<HTMLElement | null>, list: Ref<HTMLElemen
 
   onBeforeUnmount(() => {
     moving = false
+    window.clearTimeout(reading)
     update()
     observer?.disconnect()
   })
 
-  return { lines, selected, hidden, live, open, goLive, toggle, hover, leave, count }
+  return { lines, selected, hidden, open, toggle, hover, leave, count }
 }

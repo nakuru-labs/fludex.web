@@ -7,14 +7,14 @@ import SectionTitle from './SectionTitle.vue'
 
 const root = ref<HTMLElement | null>(null)
 const list = ref<HTMLElement | null>(null)
-const { lines, selected, hidden, live, open, goLive, toggle, hover, leave, count } = useLogStream(root, list)
+const { lines, selected, hidden, open, toggle, hover, leave, count } = useLogStream(root, list)
 </script>
 
 <template>
   <section class="lp-block lp-block--narrow" aria-labelledby="console-title">
     <SectionTitle
       id="console-title" label="Console" first="The bug is on the tester's phone." second="So is the log."
-      lead="Logs arrive while you watch. Tap a line to stop and read its stack trace. Tap a counter to hide that level."
+      lead="Logs arrive while you watch. Tap a line to read its stack trace. Tap a counter to hide that level."
     />
     <div ref="root" class="console" role="group" aria-label="Example console">
       <div class="console__bar" aria-hidden="true"><span>☰</span><span class="console__screen">CONSOLE</span><span>⚙︎ &nbsp;✕</span></div>
@@ -49,7 +49,6 @@ const { lines, selected, hidden, live, open, goLive, toggle, hover, leave, count
       <div class="console__detail" aria-live="polite">
         <div class="console__stamp">
           [{{ selected.time }}] <span class="console__tag" :class="selected.tagColor && `console__tag--${selected.tagColor}`">{{ selected.tag }}</span>
-          <button v-if="!live" type="button" class="console__resume" @click="goLive">Go Live ›</button>
         </div>
         <div>{{ selected.text }}</div>
         <div class="console__trace">--- Stack Trace ---<br>Game.{{ selected.source }}<br>UnityEngine.SetupCoroutine.InvokeMoveNext(…)</div>
@@ -117,16 +116,6 @@ const { lines, selected, hidden, live, open, goLive, toggle, hover, leave, count
 
 @keyframes console-arrive {
   from { opacity: 0; }
-}
-
-.console__resume {
-  float: right;
-  padding: 0 0 8px 12px;
-  border: 0;
-  background: transparent;
-  color: var(--color-link);
-  font: 700 0.8125rem var(--font-body);
-  cursor: pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {

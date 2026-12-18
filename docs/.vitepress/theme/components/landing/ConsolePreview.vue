@@ -1,27 +1,28 @@
 <!-- docs/.vitepress/theme/components/landing/ConsolePreview.vue -->
 <script setup lang="ts">
 import { ref } from 'vue'
-import { LEVELS, LOG_LINES, type LogLevel } from '../../data/consoleExample'
+import { useLogStream } from '../../composables/useLogStream'
+import { LEVELS, LOG_LINES } from '../../data/consoleExample'
 import SectionTitle from './SectionTitle.vue'
 
-const selected = ref(4)
-const hidden = ref<LogLevel[]>([])
-const toggle = (level: LogLevel) =>
-  (hidden.value = hidden.value.includes(level) ? hidden.value.filter((item) => item !== level) : [...hidden.value, level])
+const root = ref<HTMLElement | null>(null)
+const list = ref<HTMLElement | null>(null)
+const { lines, selected, hidden, live, open, goLive, toggle, hover, leave, count } = useLogStream(root, list)
 </script>
 
 <template>
   <section class="lp-block lp-block--narrow" aria-labelledby="console-title">
     <SectionTitle
       id="console-title" label="Console" first="The bug is on the tester's phone." second="So is the log."
-      lead="Tap a line to read its stack trace. Tap a counter to hide that level."
+      lead="Logs arrive while you watch. Tap a line to stop and read its stack trace. Tap a counter to hide that level."
     />
-    <div class="console" role="group" aria-label="Example console">
+    <div ref="root" class="console" role="group" aria-label="Example console">
       <div class="console__bar" aria-hidden="true"><span>☰</span><span class="console__screen">CONSOLE</span><span>⚙︎ &nbsp;✕</span></div>
-      <div class="console__list">
+      <div ref="list" class="console__list" @pointerenter="hover" @pointerleave="leave">
         <button
-          v-for="(line, i) in LOG_LINES" v-show="!hidden.includes(line.level)" :key="line.time"
-          type="button" class="console__line" :aria-pressed="selected === i" @click="selected = i"
+          v-for="line in lines" v-show="!hidden.includes(line.level)" :key="line.id"
+          type="button" class="console__line" :class="{ 'console__line--even': line.id % 2 === 0, 'console__line--new': line.id >= LOG_LINES.length }"
+          :aria-pressed="selected.id === line.id" @click="open(line)"
         >
           <span class="console__level" :class="`level--${line.level}`" />
           <span class="console__text">
@@ -42,13 +43,16 @@ const toggle = (level: LogLevel) =>
         <span class="console__search" aria-hidden="true">⌕ Search…</span>
         <button
           v-for="item in LEVELS" :key="item.level" type="button" class="console__counter"
-          :aria-pressed="!hidden.includes(item.level)" :aria-label="`${item.title}: ${item.count}`" @click="toggle(item.level)"
-        ><i :class="`level--${item.level}`">!</i>{{ item.count }}</button>
+          :aria-pressed="!hidden.includes(item.level)" :aria-label="`${item.title}: ${count(item.level)}`" @click="toggle(item.level)"
+        ><i :class="`level--${item.level}`">!</i>{{ count(item.level) }}</button>
       </div>
       <div class="console__detail" aria-live="polite">
-        <div class="console__stamp">[{{ LOG_LINES[selected].time }}] <span>{{ LOG_LINES[selected].tag }}</span></div>
-        <div>{{ LOG_LINES[selected].text }}</div>
-        <div class="console__trace">--- Stack Trace ---<br>Game.{{ LOG_LINES[selected].source }}<br>UnityEngine.SetupCoroutine.InvokeMoveNext(…)</div>
+        <div class="console__stamp">
+          [{{ selected.time }}] <span>{{ selected.tag }}</span>
+          <button v-if="!live" type="button" class="console__resume" @click="goLive">Go Live ›</button>
+        </div>
+        <div>{{ selected.text }}</div>
+        <div class="console__trace">--- Stack Trace ---<br>Game.{{ selected.source }}<br>UnityEngine.SetupCoroutine.InvokeMoveNext(…)</div>
       </div>
     </div>
   </section>
@@ -99,12 +103,36 @@ const toggle = (level: LogLevel) =>
   cursor: pointer;
 }
 
-.console__line:nth-child(odd) {
+.console__line--even {
   background: #19191b;
 }
 
 .console__line[aria-pressed='true'] {
   background: #5e48de;
+}
+
+.console__line--new {
+  animation: console-arrive 400ms ease;
+}
+
+@keyframes console-arrive {
+  from { opacity: 0; }
+}
+
+.console__resume {
+  float: right;
+  padding: 0 0 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--color-link);
+  font: 700 0.8125rem var(--font-body);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console__line--new {
+    animation: none;
+  }
 }
 
 .console__level {

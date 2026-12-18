@@ -42,11 +42,7 @@ body {
 
 /* Two-color headline utility classes */
 .accent {
-  background: linear-gradient(to bottom, #5a4adb, #8876e2);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: var(--color-title-accent);
 }
 
 .heading {

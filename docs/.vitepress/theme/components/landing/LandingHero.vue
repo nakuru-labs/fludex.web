@@ -46,6 +46,7 @@ import StoreActions from './StoreActions.vue'
 
 .hero h1 span {
   display: block;
+  text-wrap: balance;
 }
 
 .hero__lead {

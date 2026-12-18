@@ -169,6 +169,7 @@ const { lines, selected, hidden, live, open, goLive, toggle, hover, leave, count
 
 .console__tag {
   margin-right: 6px;
+  color: #fff;
   padding: 1px 6px;
   border-radius: 7px;
   background: #2c2c2f;

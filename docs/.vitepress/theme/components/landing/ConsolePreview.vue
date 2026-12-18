@@ -240,8 +240,12 @@ const toggle = (level: LogLevel) =>
 }
 
 .console__counter[aria-pressed='false'] {
-  background: #000;
-  opacity: 0.45;
+  background: #222224;
+  color: #8a8a90;
+}
+
+.console__counter[aria-pressed='false'] i {
+  opacity: 0.5;
 }
 
 .console__counter i {

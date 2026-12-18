@@ -45,3 +45,31 @@
   --radius-md: 10px;
   --radius-lg: 16px;
 }
+
+/* Landing page */
+:root {
+  --color-card:           #1b1b20;
+  --color-border-strong:  #55536a;
+  --color-accent-hover:   #5a4bd4;
+  --color-link:           #a99bf0;
+  --color-title-accent:   #a99bf0;
+  --color-amber:          #f59e0b;
+  --color-positive:       #32d74b;
+  --color-text-body:      #d5d2e6;
+  --color-text-soft:      #a9a7ba;
+
+  /* Colors of the illustrations, as in the FludeX UI */
+  --color-over-budget:    #ff8a1f;
+  --color-severe:         #ff453a;
+  --color-idle:           #6455bb;
+  --color-guide:          #3f3f49;
+  --color-chip-scripts:   #3b82f6;
+  --color-chip-rendering: #2f9e4a;
+  --color-chip-other:     #55555f;
+  --color-event-fludex:   #ff375f;
+  --color-event-custom:   #0a84ff;
+  --color-memory-heap:    #5ac8fa;
+  --color-memory-tracked: #bf5af2;
+  --color-log-info:       #64d2ff;
+  --color-log-warning:    #f7a928;
+}

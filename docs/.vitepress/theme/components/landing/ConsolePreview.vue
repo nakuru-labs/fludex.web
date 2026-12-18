@@ -3,6 +3,7 @@
 import { ref } from 'vue'
 import { useLogStream } from '../../composables/useLogStream'
 import { LEVELS, LOG_LINES } from '../../data/consoleExample'
+import PanelHeader from './PanelHeader.vue'
 import SectionTitle from './SectionTitle.vue'
 
 const root = ref<HTMLElement | null>(null)
@@ -17,7 +18,7 @@ const { lines, selected, hidden, open, toggle, hover, leave, count } = useLogStr
       lead="Logs arrive while you watch. Tap a line to read its stack trace. Tap a counter to hide that level."
     />
     <div ref="root" class="console" role="group" aria-label="Example console">
-      <div class="console__bar" aria-hidden="true"><span>☰</span><span class="console__screen">CONSOLE</span><span class="console__actions"><img src="/console-settings.png" alt="" width="20" height="20">✕</span></div>
+      <PanelHeader class="console__bar" title="CONSOLE" settings />
       <div ref="list" class="console__list" @pointerenter="hover" @pointerleave="leave">
         <button
           v-for="line in lines" v-show="!hidden.includes(line.level)" :key="line.id"
@@ -70,23 +71,7 @@ const { lines, selected, hidden, open, toggle, hover, leave, count } = useLogStr
 }
 
 .console__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 2px 14px 10px;
-  font-size: 1.1875rem;
-}
-
-.console__actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.console__screen {
-  margin-left: 26px;
-  font-size: 0.875rem;
-  color: #8a8a90;
+  padding: 6px 14px 14px;
 }
 
 .console__list {

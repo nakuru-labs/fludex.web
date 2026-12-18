@@ -1,6 +1,7 @@
 <!-- docs/.vitepress/theme/components/landing/CheatPanel.vue -->
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import PanelHeader from './PanelHeader.vue'
 import SectionTitle from './SectionTitle.vue'
 
 const godMode = ref(false)
@@ -18,7 +19,7 @@ const speedText = computed(() => Number(speed.value).toFixed(1))
     <div class="cheats">
       <div class="cheats__side">
         <div class="cheats__panel" role="group" aria-label="Example cheat panel">
-          <div class="cheats__bar" aria-hidden="true"><span>☰</span><span class="cheats__screen">PLAYGROUND</span><span>✕</span></div>
+          <PanelHeader class="cheats__bar" title="PLAYGROUND" />
           <div class="cheats__tabs" aria-hidden="true"><span>Player</span></div>
           <div class="cheats__caption">CHEATS</div>
           <div class="cheats__card">
@@ -75,16 +76,7 @@ const speedText = computed(() => Number(speed.value).toFixed(1))
 }
 
 .cheats__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   margin-bottom: 14px;
-  font-size: 1.25rem;
-}
-
-.cheats__screen {
-  font-size: 0.875rem;
-  color: #8a8a90;
 }
 
 .cheats__tabs {

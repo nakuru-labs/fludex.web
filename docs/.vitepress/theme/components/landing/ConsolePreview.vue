@@ -185,6 +185,14 @@ const toggle = (level: LogLevel) =>
   padding: 0 6px;
 }
 
+.console__tools > :first-child {
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+.console__tools > :last-child {
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
 .console__tool,
 .console__search {
   display: flex;

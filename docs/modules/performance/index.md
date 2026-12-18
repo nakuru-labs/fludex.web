@@ -25,12 +25,35 @@ Use this procedure when an action in the game causes a visible delay.
 2. Do the action that causes the delay. For example, open the inventory after you enter a level.
 3. Open **Performance** soon after you see the delay. The default history keeps up to 30 seconds.
 4. Select a tile in **Slowest Frames** to inspect one of the slowest frames in the history. To find a different frame, drag **Frame Pulse** or the memory chart to the time of the delay. Then select a bar in **Frame Pulse**.
-5. Read the total frame time above the graph. Next to it are the two categories that took the most time in that frame, largest first. Blue is measured script time, green is measured render time on the CPU, and purple is how long the main thread waited, in its frame limiter or for the display, up to the headroom the budget leaves. Pink is UI time. Grey chips carry their name: Physics, Animation, Audio, Particles or GC (garbage collection, taken out of the script time when it ran inside a script), and a category with no time is not shown. Tap a chip to see its name and time. **Others** holds the rest of the frame. Tap it to see the categories that are not shown, Display wait (the part of the wait for the display or the GPU that is beyond the budget), Blocked (the main thread held by the system, for example for about 0.2 s while the screen rotates, which is not a problem of your app), and Unmeasured, the time no timer explains. Others is hidden when what it would hold fits as chips. Script time and the engine categories are available in development builds only.
+5. Read the total frame time above the graph. Next to it are the two categories that took the most time in that frame. See [Read a selected frame](#read-a-selected-frame).
 6. Check whether a marker sits under the bar. Its name appears above the chart. See [Events on the timeline](#events-on-the-timeline).
 7. Check the memory lines at the same time. Record the device, the game action, the session time, and the frame time in your test report.
 8. Select **Go Live** to return to the latest frames.
 
-**Example.** Your game targets 60 FPS. Its frame budget is approximately 16.7 ms. The frame you select took 34.6 ms. It exceeded the budget by approximately 18 ms. Use the script and render times to decide which part to examine first in the Unity Profiler.
+**Example.** Your game targets 60 FPS. Its frame budget is approximately 16.7 ms. The frame you select took 34.6 ms. It exceeded the budget by approximately 18 ms. Use the categories to decide which part to examine first in the Unity Profiler.
+
+## Read a selected frame
+
+Select a bar in **Frame Pulse** or a tile in **Slowest Frames**. The readout shows the session time, the total frame time, then the two categories that took the most time, largest first, and **Others** with the rest. Tap a chip to see its name and time.
+
+| Chip | Time |
+| --- | --- |
+| Blue | Scripts |
+| Green | Rendering on the CPU. A release build names it **Render + UI**. |
+| Purple | **Idle**: the time the main thread had to spare |
+| Pink | UI. Development builds and the Editor only. |
+| Orange | **GC** (garbage collection) |
+| Grey, with a name | Physics, Animation, Audio or Particles |
+
+**Others** opens the categories that are not shown, **Display wait** (the wait in a frame over its budget) and **Unmeasured** (the time no timer explains). A frame that the system held, for example while the screen rotates, shows that time as **Blocked**.
+
+All categories are time on the main thread. Work on other threads, and the GPU, shows only as a wait.
+
+Script and engine categories are measured in release builds too. A release build cannot measure UI drawing, so UI counts as rendering there. To see how much of it is UI, check a development build. A platform that gives no time for a collection shows no GC chip.
+
+### What held the frame
+
+When a selected frame is over budget and the timers show why, a **!** appears beside the target frame rate. Tap it to read a sentence that starts with "Likely": CPU work (and its kind, when one kind holds at least half of it), a wait for the GPU or the display, or the system. It does not tell a GPU wait from a display wait. When the timers do not explain the frame, there is no mark.
 
 ## Read the screen
 
@@ -42,9 +65,9 @@ Use this procedure when an action in the game causes a visible delay.
 
 ### Frame Pulse and memory
 
-![Frame Pulse with amber and red bars above the budget line, purple wait bars below, event markers, and two memory lines](/performance/frame-pulse.png)
+![Frame Pulse with amber and red bars above the budget line, purple idle bars below, event markers, and two memory lines](/performance/frame-pulse.png)
 
-The horizontal line shows the frame budget. Amber to red bars above the line show how far frames exceed the budget. The color changes toward red as frame time increases. Purple bars show the time Unity spent waiting for the next frame, when this measurement is available.
+The horizontal line shows the frame budget. Amber to red bars above the line show how far frames exceed the budget. The color changes toward red as frame time increases. Purple bars show the time the main thread had to spare, when this measurement is available.
 
 The budget line makes delays easy to find. Frames that meet the target draw no bars above it. At 60 FPS, a bar can grow to the height for 50 ms. Select the bar to read the full frame time.
 
@@ -74,7 +97,7 @@ The marker shows when you request the action. Unity can unload assets over sever
 
 A marker under **Frame Pulse** shows that something happened on a frame. Use it to connect a slow frame with its likely cause. Performance records events while the panel is closed too.
 
-![Frame Pulse with a white marker numbered 2 under the red bar, and the names Wave 13 and Auto GC above the chart](/performance/timeline-events.png)
+![Frame Pulse with a white marker numbered 2 under the red bar, and the names of the two events above the chart](/performance/timeline-events.png)
 
 | Marker | Meaning |
 | --- | --- |
@@ -90,11 +113,12 @@ Select a marker to inspect the slowest frame under it. The names appear above th
 | --- | --- |
 | **GC Collect** | You select the **GC Collect** button in Performance. |
 | **Unload Assets** | You select the **Unload Assets** button in Performance. |
-| **Auto GC** | A garbage collection runs without that button. This includes `GC.Collect()` calls in your game code. With Unity's **Incremental GC**, collections within 15 frames are one event. |
+| **GC** | A garbage collection runs without that button. This includes `GC.Collect()` calls in your game code. With Unity's **Incremental GC**, collections within 15 frames are one event. |
 | **Memory Warning** | The operating system reports low memory. |
 | **Loaded** + scene name | A scene finishes loading. |
 | **Unloaded** + scene name | A scene is unloaded. |
-| **Rotated to portrait** / **Rotated to landscape** | The screen turns. The system holds the app for about a fifth of a second, so that frame is long and its readout shows Blocked. |
+| **Rotated to portrait** / **Rotated to landscape** | The screen turns. The system holds the app while the screen turns, for a fifth of a second or more (on some Android phones for over a second), so the frames are long and their readouts show Blocked. |
+| **Resolution changed to** + size | The screen size changes without a turn, for example after `Screen.SetResolution` or a window resize. |
 | **Resumed after …** | The app returns, for example after the player leaves it and comes back. The name says how long it was away. The marker is on the first recorded frame after the return. |
 
 The timeline leaves out the time that the app spends paused.
@@ -140,7 +164,7 @@ Open the gear icon in Performance to change these settings. To set the defaults 
 | --- | --- |
 | **History Length** | Sets how far you can browse back beyond what the charts show: 10 seconds, 30 seconds, or 1 minute. The default is 30 seconds. |
 | **Frames per Bar** | Sets how many frames one bar holds: 1, 2, 4, 8, 16 or 32 (default 2). A bar shows the longest frame over budget among them. A wider screen shows more bars, up to the history length. |
-| **Show Wait Time** | Shows measured wait time below the budget line. Turn it off to see only frames over budget. |
+| **Show Idle Time** | Shows the idle time below the budget line. Turn it off to see only frames over budget. |
 
 ## Try the sample
 

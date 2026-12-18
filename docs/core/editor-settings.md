@@ -18,7 +18,7 @@ Choose **Window → FludeX → Settings**. The window has a sidebar listing **Co
 |---|---|
 | **Core** | The same settings as the runtime [Core Settings](./core-settings) — Initial Module, Widgets, Notification Stack, Haptics, Danger Zone, About and Links — plus a **Default Trigger** picker (see below) |
 | **Console** | Alert rules (add, edit, delete), timestamp display, log history capacity, tags (format and per-tag colors) and haptics — the defaults behind [Console](../modules/console/) |
-| **Performance** | History Length, Frames per Bar and Show Wait Time, the same settings as in [Performance](../modules/performance/#set-the-history-and-chart-range) |
+| **Performance** | History Length, Frames per Bar and Show Idle Time, the same settings as in [Performance](../modules/performance/#set-the-history-and-chart-range) |
 | **Other modules** | A simple page with the module's identity and links |
 
 The runtime Core Settings **Trigger → Setup** page isn't part of the Core page here: tuning a trigger's position, size and opacity is a per-device, on-screen activity. What the window offers instead is which trigger type a project starts with.

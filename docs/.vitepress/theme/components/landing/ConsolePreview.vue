@@ -17,7 +17,7 @@ const { lines, selected, hidden, open, toggle, hover, leave, count } = useLogStr
       lead="Logs arrive while you watch. Tap a line to read its stack trace. Tap a counter to hide that level."
     />
     <div ref="root" class="console" role="group" aria-label="Example console">
-      <div class="console__bar" aria-hidden="true"><span>☰</span><span class="console__screen">CONSOLE</span><span>⚙︎ &nbsp;✕</span></div>
+      <div class="console__bar" aria-hidden="true"><span>☰</span><span class="console__screen">CONSOLE</span><span class="console__actions"><img src="/console-settings.png" alt="" width="20" height="20">✕</span></div>
       <div ref="list" class="console__list" @pointerenter="hover" @pointerleave="leave">
         <button
           v-for="line in lines" v-show="!hidden.includes(line.level)" :key="line.id"
@@ -75,6 +75,12 @@ const { lines, selected, hidden, open, toggle, hover, leave, count } = useLogStr
   justify-content: space-between;
   padding: 2px 14px 10px;
   font-size: 1.1875rem;
+}
+
+.console__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
 .console__screen {

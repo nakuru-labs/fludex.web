@@ -56,6 +56,16 @@ private void Awake()
 }
 ```
 
+### Reach the module from code
+
+`Console()` (namespace `Nakuru.Fludex`) returns the module, or `null` before FludeX is initialized and while the module is off. `FludeX.Instance.TryGetModule<FludexConsoleModule>` works too.
+
+```csharp
+using Nakuru.Fludex;
+
+var console = FludeX.Instance.Console();
+```
+
 ## Features
 
 | Feature | Details |

@@ -18,7 +18,8 @@ private void Awake()
 {
     FludeX.Instance.Initialize();
 
-    if (!FludeX.Instance.TryGetModule<FludexPlaygroundModule>(out var playground))
+    var playground = FludeX.Instance.Playground();
+    if (playground == null)
         return;
 
     var page = new WidgetsPageDescriptor("My Controls");
@@ -31,6 +32,8 @@ private void Awake()
     playground.AddPage(page);
 }
 ```
+
+`Playground()` (namespace `Nakuru.Fludex`) returns `null` before FludeX is initialized and while the module is off. `FludeX.Instance.TryGetModule<FludexPlaygroundModule>` works too.
 
 ## API Reference
 

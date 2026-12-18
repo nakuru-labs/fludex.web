@@ -44,7 +44,7 @@ export default defineConfig({
       'link',
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400&family=Sora:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&family=Sora:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap',
       },
     ],
     // SEO
@@ -158,6 +158,19 @@ export default defineConfig({
           { text: 'Sharing', link: '/modules/console/features/sharing' },
           { text: 'Haptics', link: '/modules/console/features/haptics' },
           { text: 'Changelog', link: '/modules/console/changelog' },
+        ],
+      },
+      {
+        text: 'Performance Module',
+        items: [
+          { text: 'Documentation', link: '/modules/performance/' },
+          { text: 'Find a Slow Frame', link: '/modules/performance/features/find-slow-frame' },
+          { text: 'Read the Screen', link: '/modules/performance/features/screen' },
+          { text: 'Selected Frame', link: '/modules/performance/features/selected-frame' },
+          { text: 'Events', link: '/modules/performance/features/events' },
+          { text: 'Memory', link: '/modules/performance/features/memory' },
+          { text: 'Settings', link: '/modules/performance/features/settings' },
+          { text: 'Changelog', link: '/modules/performance/changelog' },
         ],
       },
       {

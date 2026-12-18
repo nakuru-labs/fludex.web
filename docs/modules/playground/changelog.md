@@ -4,6 +4,16 @@ title: Changelog
 
 # Playground Module — Changelog
 
+## 1.3.0
+
+### Added
+
+- Use `FludeX.Instance.Playground()`, a shorter way to reach the module.
+
+### Changed
+
+- Updated the Core dependency to [1.10.0](../../core/changelog#_1-10-0).
+
 ## 1.2.1
 
 ### Changed

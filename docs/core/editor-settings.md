@@ -4,13 +4,13 @@ title: Editor Settings Window
 
 # Editor Settings Window
 
-The Editor Settings window lets you configure FludeX's **project defaults** from the Unity Editor, without entering Play Mode and without writing code. Core and Console get full settings pages; every other module gets a simple page with its identity and links.
+The Editor Settings window lets you configure FludeX's **project defaults** from the Unity Editor, without entering Play Mode and without writing code. Core, Console and Performance get full settings pages; every other module gets a simple page with its identity and links.
 
 ## Opening It
 
 Choose **Window → FludeX → Settings**. The window has a sidebar listing **Core** first, then every installed module in its sort order (disabled modules are listed too, so you can still browse their settings), each with its version. Select an entry to open its page. Drag the divider to resize the sidebar — the width is remembered between Editor sessions.
 
-<img src="/editor-settings.png" alt="FludeX Editor Settings window with the module sidebar on the left and the selected page's settings on the right" width="671" height="1083" style="display: block; margin: 0 auto;" />
+<img src="/editor-settings.png" alt="FludeX Editor Settings window with the module sidebar on the left and the selected page's settings on the right" width="430" height="1188" style="display: block; margin: 0 auto;" />
 
 ## What You Can Configure
 
@@ -18,6 +18,7 @@ Choose **Window → FludeX → Settings**. The window has a sidebar listing **Co
 |---|---|
 | **Core** | The same settings as the runtime [Core Settings](./core-settings) — Initial Module, Widgets, Notification Stack, Haptics, Danger Zone, About and Links — plus a **Default Trigger** picker (see below) |
 | **Console** | Alert rules (add, edit, delete), timestamp display, log history capacity, tags (format and per-tag colors) and haptics — the defaults behind [Console](../modules/console/) |
+| **Performance** | History Length, Frames per Bar and Show Idle Time, the same settings as in [Performance](../modules/performance/features/settings) |
 | **Other modules** | A simple page with the module's identity and links |
 
 The runtime Core Settings **Trigger → Setup** page isn't part of the Core page here: tuning a trigger's position, size and opacity is a per-device, on-screen activity. What the window offers instead is which trigger type a project starts with.
@@ -42,4 +43,4 @@ What you set here are the **Editor defaults** — layer 1 of [Configuration Laye
 
 ## Resetting
 
-The **Danger Zone → Reset Settings** button on the Core and Console pages restores that page's settings to FludeX's built-in values, after a confirmation dialog. In the window this resets the project's *Editor defaults*; it doesn't touch what a player has stored on a device.
+The **Danger Zone → Reset Settings** button on the Core, Console and Performance pages restores that page's settings to FludeX's built-in values, after a confirmation dialog. In the window this resets the project's *Editor defaults*; it doesn't touch what a player has stored on a device.

@@ -48,7 +48,7 @@ const { lines, selected, hidden, live, open, goLive, toggle, hover, leave, count
       </div>
       <div class="console__detail" aria-live="polite">
         <div class="console__stamp">
-          [{{ selected.time }}] <span>{{ selected.tag }}</span>
+          [{{ selected.time }}] <span class="console__tag" :class="selected.tagColor && `console__tag--${selected.tagColor}`">{{ selected.tag }}</span>
           <button v-if="!live" type="button" class="console__resume" @click="goLive">Go Live ›</button>
         </div>
         <div>{{ selected.text }}</div>
@@ -300,13 +300,6 @@ const { lines, selected, hidden, live, open, goLive, toggle, hover, leave, count
   margin-bottom: 4px;
   font: 0.6875rem var(--font-mono);
   color: #9a9aa0;
-}
-
-.console__stamp span {
-  padding: 1px 6px;
-  border-radius: 7px;
-  background: #4c7a2a;
-  color: #fff;
 }
 
 .console__trace {

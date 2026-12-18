@@ -147,6 +147,7 @@ const speedText = computed(() => Number(speed.value).toFixed(1))
   padding: 4px;
   border-radius: 13px;
   background: #2f2f33;
+  transition: background-color 200ms ease;
 }
 
 .cheats__track span {
@@ -155,6 +156,7 @@ const speedText = computed(() => Number(speed.value).toFixed(1))
   height: 18px;
   border-radius: 9px;
   background: #b8b8bb;
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1), background-color 200ms ease;
 }
 
 .cheats__toggle[aria-checked='true'] .cheats__track {
@@ -162,8 +164,15 @@ const speedText = computed(() => Number(speed.value).toFixed(1))
 }
 
 .cheats__toggle[aria-checked='true'] .cheats__track span {
-  margin-left: 18px;
+  transform: translateX(18px);
   background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cheats__track,
+  .cheats__track span {
+    transition: none;
+  }
 }
 
 .cheats__slider {

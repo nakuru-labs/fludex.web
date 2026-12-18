@@ -1,37 +1,33 @@
 <!-- docs/.vitepress/theme/layouts/PromoLayout.vue -->
 <script setup lang="ts">
 import SiteHeader from '../components/SiteHeader.vue'
-import HeroSection from '../components/HeroSection.vue'
-import FeatureGrid from '../components/FeatureGrid.vue'
+import LandingHero from '../components/landing/LandingHero.vue'
+import CheatPanel from '../components/landing/CheatPanel.vue'
+import ConsolePreview from '../components/landing/ConsolePreview.vue'
+import DeviceFacts from '../components/landing/DeviceFacts.vue'
+import QuickStart from '../components/landing/QuickStart.vue'
+import FeatureList from '../components/landing/FeatureList.vue'
+import BuyerFaq from '../components/landing/BuyerFaq.vue'
 import CtaStrip from '../components/CtaStrip.vue'
 import SiteFooter from '../components/SiteFooter.vue'
-import BokehBackground from '../components/BokehBackground.vue'
 import ReviewToast from '../components/ReviewToast.vue'
+import '../styles/landing.css'
 </script>
 
 <template>
-  <div class="promo-root">
-    <BokehBackground />
+  <div class="landing">
     <SiteHeader />
-    <main class="promo-main">
-      <HeroSection />
-      <FeatureGrid />
+    <main>
+      <LandingHero />
+      <CheatPanel />
+      <ConsolePreview />
+      <DeviceFacts />
+      <QuickStart />
+      <FeatureList />
+      <BuyerFaq />
       <CtaStrip />
     </main>
     <SiteFooter />
     <ReviewToast />
   </div>
 </template>
-
-<style scoped>
-.promo-root {
-  min-height: 100vh;
-  position: relative;
-  z-index: 1;
-  overflow-x: hidden;
-}
-
-.promo-main {
-  width: 100%;
-}
-</style>

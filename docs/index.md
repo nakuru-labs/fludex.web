@@ -1,15 +1,16 @@
 ---
 layout: promo
-title: FludeX — Runtime Debug Panel for Unity
-description: FludeX is a modular in-game debug panel for Unity — gesture-triggered, built on UI Toolkit. Add a runtime console, inspector, and live controls to any Unity game without rebuilding.
+title: FludeX — Unity Debug Panel and Frame Analyzer
+titleTemplate: false
+description: "FludeX is a debug tool that runs inside your Unity game: frame analyzer, console, device info and cheat menu. It works on the device, without the Editor."
 head:
   - - meta
     - name: keywords
-      content: Unity debug panel, Unity runtime debug, in-game console Unity, Unity debug console, Unity debug overlay, Unity UI Toolkit debug, runtime debug tool Unity, Unity developer tools, in-game debug tool, Unity game debugging, Unity mobile debug, debug panel Unity asset
+      content: Unity debug panel, Unity runtime debug, Unity frame analyzer, Unity performance on device, in-game console Unity, Unity debug console, Unity cheat menu, Unity mobile debug, debug tool Unity Asset Store
   - - meta
     - property: og:title
-      content: FludeX — Runtime Debug Panel for Unity
+      content: FludeX — Unity Debug Panel and Frame Analyzer
   - - meta
     - property: og:description
-      content: Modular in-game debug panel for Unity. Gesture-triggered, UI Toolkit-based, with a runtime console, inspector, and live widget controls.
+      content: "See why a frame was slow, right on the device. Frame analyzer, console, device info and cheat menu inside your Unity game."
 ---

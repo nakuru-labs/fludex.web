@@ -1,0 +1,29 @@
+# FludeX
+
+> FludeX is a debug tool that runs inside your Unity game: frame analyzer, console, device info and cheat menu. It works on the device, without the Editor. It is a Unity asset by Nakuru Labs, sold on the Unity Asset Store. It needs Unity 2022.3 or later.
+
+FludeX has four modules. Use one or all of them.
+
+- Performance: a frame analyzer. It shows which frame was slow and the likely cause, with events and memory on one timeline.
+- Console: read, filter and search logs on the device, with stack traces.
+- Overview: device, graphics and build details, and PlayerPrefs.
+- Playground: your own cheat and debug controls, described in C#.
+
+It does not replace the Unity Profiler. It shows where to look first, on the device.
+
+## Docs
+
+- [Introduction](https://fludex.dev/guide/)
+- [Installation](https://fludex.dev/guide/installation)
+- [Quick start](https://fludex.dev/guide/quick-start)
+- [Performance module](https://fludex.dev/modules/performance/)
+- [Console module](https://fludex.dev/modules/console/)
+- [Overview module](https://fludex.dev/modules/overview/)
+- [Playground module](https://fludex.dev/modules/playground/)
+- [Custom modules](https://fludex.dev/core/custom-modules)
+- [AI skills](https://fludex.dev/core/ai-skills)
+
+## Links
+
+- [Unity Asset Store](https://u3d.as/3TW4)
+- [WebGL demo](https://fludex.dev/demo)

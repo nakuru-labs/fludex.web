@@ -11,8 +11,8 @@ const { handleAssetStoreClick } = useAssetStoreStatus()
     <div class="site-header__inner">
       <SiteLogo />
       <nav class="site-header__nav">
-        <a href="/guide/" class="site-header__link">Docs</a>
         <a href="/demo" class="site-header__link">Demo</a>
+        <a href="/guide/" class="site-header__link">Docs</a>
         <a href="https://u3d.as/3TW4" target="_blank" rel="noopener" class="site-header__link site-header__link--cta" data-cta-location="header" @click="handleAssetStoreClick">Asset Store</a>
       </nav>
     </div>
@@ -71,5 +71,42 @@ const { handleAssetStoreClick } = useAssetStoreStatus()
 .site-header__link--cta:hover {
   background: var(--color-accent-light);
   color: var(--color-bg);
+}
+
+.site-header__link {
+  white-space: nowrap;
+}
+
+/* Phones: keep the logo and the three links on one line. */
+@media (max-width: 480px) {
+  .site-header__inner {
+    padding: 0 var(--space-3);
+  }
+
+  .site-header__nav {
+    gap: var(--space-3);
+  }
+
+  .site-header__link--cta {
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header__inner :deep(.site-logo__text) {
+    font-size: 1.375rem;
+  }
+
+  .site-header__nav {
+    gap: var(--space-2);
+  }
+
+  .site-header__link {
+    font-size: 0.8125rem;
+  }
+
+  .site-header__link--cta {
+    padding: var(--space-2);
+  }
 }
 </style>

@@ -1,0 +1,55 @@
+/* docs/.vitepress/theme/styles/landing.css */
+/* Shared by the landing page sections. */
+
+.landing {
+  min-height: 100vh;
+  overflow-x: clip;
+  line-height: 1.55;
+  font-weight: 500;
+  background:
+    radial-gradient(900px 640px at 50% 0, #6b5ce750, transparent 70%),
+    radial-gradient(700px 700px at 50% 45%, #6b5ce72e, transparent 70%);
+}
+
+.landing :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.lp-block {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 44px 20px;
+}
+
+.lp-block--narrow {
+  max-width: 760px;
+}
+
+.lp-block--text {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+}
+
+.lp-label {
+  margin: 0 0 var(--space-2);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-link);
+}
+
+.lp-title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 7.6vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.lp-lead {
+  margin: 0 0 20px;
+  font-size: 1.125rem;
+  color: var(--color-text-body);
+}

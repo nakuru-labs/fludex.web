@@ -1,6 +1,7 @@
 // docs/.vitepress/config.ts
 import { defineConfig } from 'vitepress'
 import { loadEnv } from 'vite'
+import { QUESTIONS, REQUIRED_UNITY, STORE_URL } from './theme/data/landing'
 
 const env = loadEnv('', process.cwd())
 const gaId = env.VITE_GA_ID
@@ -8,7 +9,7 @@ const gaId = env.VITE_GA_ID
 export default defineConfig({
   title: 'FludeX',
   titleTemplate: ':title | FludeX — Unity Runtime Debug Panel',
-  description: 'FludeX is a modular runtime debug panel for Unity — gesture-triggered, built on UI Toolkit. Add an in-game debug console, runtime inspector, and live controls to any Unity project without rebuilding.',
+  description: 'FludeX is a debug tool that runs inside your Unity game: frame analyzer, console, device info and cheat menu. It works on the device, without the Editor.',
   base: '/',
   appearance: 'force-dark',
   cleanUrls: true,
@@ -16,6 +17,20 @@ export default defineConfig({
   sitemap: {
     hostname: 'https://fludex.dev',
     transformItems: (items) => items.filter((i) => !i.url.startsWith('404')),
+  },
+
+  // The questions on the landing page, as structured data for search engines.
+  transformHead({ pageData }) {
+    if (pageData.relativePath !== 'index.md') return []
+    return [['script', { type: 'application/ld+json' }, JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: QUESTIONS.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    })]]
   },
 
   // One canonical URL per page (extensionless), avoids duplicate indexing
@@ -58,32 +73,33 @@ export default defineConfig({
       name: 'FludeX',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Windows, macOS, iOS, Android, WebGL',
-      description: 'Modular runtime debug panel for Unity — gesture-triggered in-game debug console, runtime inspector, and live widget controls. Built on UI Toolkit and AppUI.',
+      description: 'FludeX is a debug tool that runs inside your Unity game: frame analyzer, console, device info and cheat menu. It works on the device, without the Editor.',
       url: 'https://fludex.dev',
       image: 'https://fludex.dev/og.png',
       offers: {
         '@type': 'Offer',
-        price: '0',
+        price: '40.00',
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
-        url: 'https://u3d.as/3TW4',
+        url: STORE_URL,
       },
-      keywords: 'Unity debug panel, in-game debug console, Unity runtime debug, UI Toolkit debug tool',
-      softwareVersion: '1.7.0',
+      publisher: { '@type': 'Organization', name: 'Nakuru Labs', url: 'https://nakurulabs.com' },
+      softwareRequirements: `Unity ${REQUIRED_UNITY} or later`,
+      softwareVersion: '1.10.0',
       releaseNotes: 'https://fludex.dev/core/changelog',
       documentation: 'https://fludex.dev/guide/',
     })],
     // Open Graph
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'FludeX' }],
-    ['meta', { property: 'og:title', content: 'FludeX — Runtime Debug Panel for Unity' }],
-    ['meta', { property: 'og:description', content: 'Modular in-game debug panel for Unity. Gesture-triggered, UI Toolkit-based, with a runtime console, inspector, and live widget controls.' }],
+    ['meta', { property: 'og:title', content: 'FludeX — Unity Debug Panel and Frame Analyzer' }],
+    ['meta', { property: 'og:description', content: 'See why a frame was slow, right on the device. Frame analyzer, console, device info and cheat menu inside your Unity game.' }],
     ['meta', { property: 'og:image', content: 'https://fludex.dev/og.png' }],
     ['meta', { property: 'og:url', content: 'https://fludex.dev' }],
     // Twitter / X
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:title', content: 'FludeX — Runtime Debug Panel for Unity' }],
-    ['meta', { name: 'twitter:description', content: 'Modular in-game debug panel for Unity. Gesture-triggered, UI Toolkit-based, with a runtime console, inspector, and live widget controls.' }],
+    ['meta', { name: 'twitter:title', content: 'FludeX — Unity Debug Panel and Frame Analyzer' }],
+    ['meta', { name: 'twitter:description', content: 'See why a frame was slow, right on the device. Frame analyzer, console, device info and cheat menu inside your Unity game.' }],
     ['meta', { name: 'twitter:image', content: 'https://fludex.dev/og.png' }],
     // Google Analytics
     ...(gaId

@@ -33,6 +33,11 @@
         display: block;
       }
 
+      /* The canvas takes focus for the keyboard trigger. It fills the frame, so a focus ring only looks like a border. */
+      #unity-canvas:focus {
+        outline: none;
+      }
+
       /* Loading overlay */
       #unity-loading-bar {
         position: absolute;

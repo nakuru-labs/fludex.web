@@ -47,3 +47,18 @@ export const QUESTIONS: Question[] = [
     answer: 'The categories show main thread time. Work on other threads and on the GPU shows only as a wait.',
   },
 ]
+
+// The demo page: what to try, then what each part of the panel does there.
+export const DEMO_STEPS: Fact[] = [
+  { title: 'Make a slow frame', text: 'Press Spawn boss. The scene freezes for a moment. The boss also appears by itself every 20 seconds.' },
+  { title: 'Open FludeX', text: 'Double-tap the FludeX button under Spawn boss, or press the ` key. It opens on Performance.' },
+  { title: 'Find that frame', text: 'Tap a red frame in Performance to see what held it.' },
+]
+
+export const DEMO_MODULES: Fact[] = [
+  { title: 'Performance', text: 'Frame history, the slowest frames and events such as Boss spawned.' },
+  { title: 'Console', text: 'Logs with search and filters. The messages here are test messages.' },
+  { title: 'Playground', text: 'Cheat controls written in C#. The Boss tab has its own Spawn boss button.' },
+  { title: 'Overview', text: 'Device, screen, system and build information.' },
+  { title: 'Widget Showcase', text: 'Not one of the four modules. It is an example that shows the widgets you can build with.' },
+]

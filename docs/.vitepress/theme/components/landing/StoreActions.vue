@@ -3,7 +3,10 @@
 import { useAssetStoreStatus } from '../../composables/useAssetStoreStatus'
 import { DEMO_URL, STORE_URL } from '../../data/landing'
 
-defineProps<{ location: string }>()
+withDefaults(defineProps<{ location: string; secondaryHref?: string; secondaryText?: string }>(), {
+  secondaryHref: DEMO_URL,
+  secondaryText: 'Try WebGL Demo',
+})
 
 const { handleAssetStoreClick } = useAssetStoreStatus()
 </script>
@@ -11,7 +14,7 @@ const { handleAssetStoreClick } = useAssetStoreStatus()
 <template>
   <div class="actions">
     <a :href="STORE_URL" target="_blank" rel="noopener" class="actions__primary" :data-cta-location="location" @click="handleAssetStoreClick">Get FludeX on Asset Store</a>
-    <a :href="DEMO_URL" class="actions__secondary">Try WebGL Demo</a>
+    <a :href="secondaryHref" class="actions__secondary">{{ secondaryText }}</a>
   </div>
 </template>
 

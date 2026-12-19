@@ -5,6 +5,7 @@ import { SLOW_FRAMES, SEVERE_MS } from '../../data/framePulse'
 import { useFramePulse } from '../../composables/useFramePulse'
 import FrameDetails from './FrameDetails.vue'
 import EventGlyph from './EventGlyph.vue'
+import GraphBuddy from '../mascot/GraphBuddy.vue'
 
 const chart = ref<HTMLElement | null>(null)
 const { live, chosen, shift, columns, markers, labels, selection, goLive, open, hover, leave } = useFramePulse(chart)
@@ -15,6 +16,7 @@ const tiles = SLOW_FRAMES.map((slow, index) => ({ ...slow, index })).sort((a, b)
 
 <template>
   <figure class="pulse">
+    <GraphBuddy class="pulse__buddy" :alert="!!frame" />
     <FrameDetails :frame="frame">
       <template #actions>
         <button v-if="!live" type="button" class="pulse__live" @click="goLive">Go Live ›</button>
@@ -80,8 +82,15 @@ const tiles = SLOW_FRAMES.map((slow, index) => ({ ...slow, index })).sort((a, b)
 </template>
 
 <style scoped>
+.pulse__buddy {
+  position: absolute;
+  top: -51px;
+  right: 20px;
+}
+
 .pulse {
-  margin: 0;
+  position: relative;
+  margin: 56px 0 0;
   padding: var(--space-4);
   border-radius: 18px;
   background: var(--color-card);

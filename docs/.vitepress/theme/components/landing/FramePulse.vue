@@ -90,7 +90,7 @@ const tiles = SLOW_FRAMES.map((slow, index) => ({ ...slow, index })).sort((a, b)
 
 .pulse {
   position: relative;
-  margin: 56px 0 0;
+  margin: 66px 0 0;
   padding: var(--space-4);
   border-radius: 18px;
   background: var(--color-card);

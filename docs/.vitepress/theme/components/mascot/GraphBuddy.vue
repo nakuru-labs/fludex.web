@@ -2,6 +2,7 @@
 <!-- The mascot on the frame chart, made from the logo toggles. It sleeps while the chart runs and wakes on a chosen frame or a tap. -->
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import SantaHat from './SantaHat.vue'
 
 const props = defineProps<{ alert: boolean }>()
 
@@ -26,6 +27,7 @@ const asleep = computed(() => !props.alert && !tapped.value)
           <circle class="pupil" :cx="eye.cx + 1" :cy="eye.cy + 1" r="3.4" />
         </g>
       </g>
+      <SantaHat />
       <path class="feet" d="M30 80 h-9 M50 80 h9" />
       <g v-if="asleep" class="sleep"><text x="78" y="8">z</text><text x="86" y="-4">z</text></g>
     </svg>

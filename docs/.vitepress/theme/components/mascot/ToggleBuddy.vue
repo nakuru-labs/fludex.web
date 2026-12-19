@@ -2,6 +2,7 @@
 <!-- A mascot sketch made from the two toggles of the logo. A tap flips them. -->
 <script setup lang="ts">
 import { ref } from 'vue'
+import SantaHat from './SantaHat.vue'
 
 const flipped = ref(false)
 </script>
@@ -19,6 +20,7 @@ const flipped = ref(false)
         <circle cx="21" cy="59" r="13" fill="#141414" />
         <g class="buddy__eye"><circle cx="21" cy="59" r="7" fill="#fff" /><circle cx="22.5" cy="59" r="3.2" fill="#141414" /></g>
       </g>
+      <SantaHat />
       <path d="M30 80 h-9 M50 80 h9" stroke="#8876e2" stroke-width="5" stroke-linecap="round" />
     </svg>
   </button>

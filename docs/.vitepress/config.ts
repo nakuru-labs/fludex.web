@@ -104,8 +104,9 @@ export default defineConfig({
     // Google Analytics
     ...(gaId
       ? [
-          ['script', { async: '', src: `https://www.googletagmanager.com/gtag/js?id=${gaId}` }],
-          ['script', {}, `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`],
+          // Skip the loader on local machines so our own dev sessions do not count as visitors.
+          // gtag stays defined, so the click events in the theme become harmless no-ops.
+          ['script', {}, `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${gaId}';document.head.appendChild(s);gtag('js',new Date());gtag('config','${gaId}');}`],
         ] as [string, Record<string, string>][]
       : []),
   ],

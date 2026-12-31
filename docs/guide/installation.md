@@ -19,3 +19,7 @@ head:
 ## Dependency
 
 FludeX depends on `com.unity.dt.app-ui` version **2.1.12**. This package is declared as a UPM dependency and installs automatically when you import FludeX — no manual step is required.
+
+## Android on Unity 2022.3
+
+If an Android build fails in `AppUIGameActivity.java`, follow the short fix in [Troubleshooting](/guide/troubleshooting#android-appui-gameactivity).
